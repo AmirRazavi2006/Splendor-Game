@@ -1,0 +1,745 @@
+:root {
+  --bg: #020617;
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --accent: #22c55e;
+  --accent-soft: rgba(34, 197, 94, 0.12);
+  --danger: #f97373;
+  --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  background: radial-gradient(circle at top, #020617 0, #000 70%);
+  color: var(--text);
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 18px;
+}
+
+.app-shell {
+  max-width: 1560px;
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #020617;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+
+.app-header {
+  padding: 14px 18px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(120deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: conic-gradient(from 140deg, #facc15, #22c55e, #38bdf8, #f97316, #facc15);
+  padding: 2px;
+  box-shadow: 0 12px 28px rgba(250, 204, 21, 0.35);
+}
+
+.brand-logo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 0, #1f2937, #020617);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+}
+
+.brand-text-title {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.brand-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.8);
+  color: #bbf7d0;
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  color: var(--text-muted);
+}
+
+.primary-cta {
+  border-radius: 999px;
+  border: none;
+  padding: 7px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  background: radial-gradient(circle at top, #22c55e, #16a34a);
+  color: #022c22;
+  box-shadow: 0 14px 30px rgba(34, 197, 94, 0.55);
+}
+
+.primary-cta span:first-child {
+  font-size: 14px;
+}
+
+/* Main layout */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3.6fr) minmax(0, 2fr);
+  gap: 10px;
+  padding: 10px 10px 8px;
+}
+
+/* Board with background image */
+
+.board {
+  border-radius: 24px;
+  padding: 14px;
+  background-image: url('/marvel/board.png'), url('/img/board-bg.svg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board-inner {
+  border-radius: 18px;
+  padding: 10px;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.board-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.board-badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  color: rgba(241, 245, 249, 0.85);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+/* Nobles */
+
+.nobles-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.noble-card {
+  min-width: 180px;
+  border-radius: 16px;
+  padding: 8px 9px;
+  background: radial-gradient(circle at top, rgba(30, 64, 175, 0.7), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(129, 140, 248, 0.8);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.95);
+}
+
+.noble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.noble-title {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noble-points {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #facc15;
+  background: radial-gradient(circle at top, #facc15, #854d0e);
+  box-shadow: 0 6px 16px rgba(234, 179, 8, 0.65);
+}
+
+.noble-cost-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.noble-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Tiers & cards */
+
+.tiers {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tier-label-card {
+  width: 126px;
+  border-radius: 14px;
+  padding: 7px 8px;
+  background: radial-gradient(circle at top, rgba(8, 47, 73, 0.9), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.tier-label-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tier-label-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.card-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+}
+
+.dev-card {
+  position: relative;
+  min-width: 190px;
+  border-radius: 18px;
+  padding: 8px 9px;
+  background-image: url('/marvel/card-frame.png'), url('/img/card-frame.svg');
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.7);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dev-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.85);
+  pointer-events: none;
+}
+
+.dev-card.selected {
+  outline: 2px solid rgba(34, 197, 94, 0.9);
+  box-shadow: 0 18px 44px rgba(34, 197, 94, 0.55);
+}
+
+.dev-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.dev-bonus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.dev-points {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #facc15;
+  background: radial-gradient(circle at top, #facc15, #854d0e);
+  box-shadow: 0 6px 16px rgba(234, 179, 8, 0.7);
+}
+
+.dev-body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.cost-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cost-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.dev-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Tokens with images */
+
+.token-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.token-stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.token-stack.clickable {
+  cursor: pointer;
+}
+
+.token-stack.selected {
+  border-radius: 12px;
+  padding-inline: 4px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.7);
+}
+
+.token {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  box-shadow: 0 7px 14px rgba(15, 23, 42, 0.95);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.token-sm {
+  width: 17px;
+  height: 17px;
+}
+
+.token.white {
+  background-image: url('/marvel/token-white.png'), url('/img/token-white.svg');
+}
+
+.token.blue {
+  background-image: url('/marvel/token-blue.png'), url('/img/token-blue.svg');
+}
+
+.token.green {
+  background-image: url('/marvel/token-green.png'), url('/img/token-green.svg');
+}
+
+.token.red {
+  background-image: url('/marvel/token-red.png'), url('/img/token-red.svg');
+}
+
+.token.black {
+  background-image: url('/marvel/token-black.png'), url('/img/token-black.svg');
+}
+
+.token.gold {
+  background-image: url('/marvel/token-gold.png'), url('/img/token-gold.svg');
+}
+
+.token-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Token bank */
+
+.token-bank {
+  margin-top: 8px;
+  border-radius: 16px;
+  padding: 8px 9px;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.token-bank-label {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.token-bank-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  max-width: 230px;
+}
+
+/* Side panel */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.current-player-card,
+.actions-card,
+.players-card {
+  border-radius: 18px;
+  padding: 9px 10px;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.7);
+}
+
+.current-player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge-current {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.8);
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+}
+
+.score-pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.9);
+  background: rgba(202, 138, 4, 0.22);
+  color: #facc15;
+}
+
+.current-metrics {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.metric-chip {
+  flex: 1;
+  padding: 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.helper-text {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Actions */
+
+.actions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.actions-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.actions-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.action-btn {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  padding: 6px 8px;
+  font-size: 11px;
+  background: rgba(15, 23, 42, 0.98);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.action-btn.primary {
+  border-color: rgba(34, 197, 94, 0.9);
+  background: radial-gradient(circle at top, rgba(22, 163, 74, 0.85), rgba(15, 23, 42, 0.98));
+}
+
+.action-btn.danger {
+  border-color: rgba(248, 113, 113, 0.9);
+  background: radial-gradient(circle at top, rgba(248, 113, 113, 0.8), rgba(15, 23, 42, 0.98));
+}
+
+.action-btn.disabled,
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Players + log */
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.player-row {
+  border-radius: 12px;
+  padding: 5px 7px;
+  background: rgba(15, 23, 42, 0.96);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-main {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top, #38bdf8, #0284c7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.player-name {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.player-meta {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.player-score {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.log {
+  max-height: 140px;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 6px 7px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px dashed rgba(148, 163, 184, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.log-entry {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Footer */
+
+.app-footer {
+  padding: 7px 12px 10px;
+  border-top: 1px solid rgba(30, 64, 175, 0.6);
+  font-size: 10px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Responsive */
+
+@media (max-width: 960px) {
+  .app-shell {
+    border-radius: 0;
+  }
+  .main-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side-panel {
+    order: -1;
+  }
+}
+
+/* Simple hover / motion */
+.dev-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, outline 0.18s ease;
+}
+
+.dev-card:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.token-stack {
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.token-stack.selected {
+  transform: translateY(-1px);
+}
+
+@keyframes tokenPulse {
+  0% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(-2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.7; }
+}
+
+.token-stack.selected .token {
+  animation: tokenPulse 0.6s ease-in-out;
+}
+
+/* Optional tier-specific Marvel-style card frames (user-provided assets) */
+.dev-card-tier-1 {
+  background-image: url('/marvel/card-tier1.png'), url('/marvel/card-frame.png'), url('/img/card-frame.svg');
+}
+.dev-card-tier-2 {
+  background-image: url('/marvel/card-tier2.png'), url('/marvel/card-frame.png'), url('/img/card-frame.svg');
+}
+.dev-card-tier-3 {
+  background-image: url('/marvel/card-tier3.png'), url('/marvel/card-frame.png'), url('/img/card-frame.svg');
+}
+
+/* Optional Marvel-style noble tile background */
+.noble-card {
+  background-image: url('/marvel/noble-bg.png'), radial-gradient(circle at top, rgba(30, 64, 175, 0.7), rgba(15, 23, 42, 0.98));
+  background-size: cover;
+  background-position: center;
+}

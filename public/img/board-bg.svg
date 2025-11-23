@@ -1,0 +1,16 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f2933"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1f2933"/>
+    </linearGradient>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="80" height="80">
+      <rect width="80" height="80" fill="url(#wood)"/>
+      <path d="M0 20 Q40 28 80 20 M0 40 Q40 48 80 40 M0 60 Q40 68 80 60" stroke="rgba(15,23,42,0.7)" stroke-width="3" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="18" y="18" width="764" height="564" rx="40" ry="40" fill="none" stroke="rgba(15,23,42,0.9)" stroke-width="12"/>
+</svg>
